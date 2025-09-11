@@ -684,12 +684,13 @@ const handleSubmit = (event?: React.FormEvent) => {
         fileInput.value = '';
       }
       
-      // 获取导入结果数据，默认为0条成功记录
+      // 获取导入结果数据，默认为0条成功记录和0条失败记录
       const successCount = data?.importUsersFromExcel?.successCount || 0;
+      const failedCount = data?.importUsersFromExcel?.failedCount || 0;
       
       refetchAll();
-      // 简化提示信息，只显示导入成功和成功记录数
-      message.success(`导入成功，${successCount}条记录`);
+      // 修改提示信息，同时显示成功和失败的记录数
+      message.success(`导入完成，成功${successCount}条记录，失败${failedCount}条记录`);
       setFileInformation('upload'); // 切换回默认上传界面
       setfileUpload(false); // 关闭Modal
     },
@@ -700,8 +701,8 @@ const handleSubmit = (event?: React.FormEvent) => {
       if (fileInput) {
         fileInput.value = '';
       }
-      // 失败时显示0条成功记录
-      message.success('导入成功，0条记录');
+      // 失败时显示0条成功记录和失败信息
+      message.success('导入完成，成功0条记录，失败1条记录');
       setFileInformation('upload'); // 切换回默认上传界面
     }
   });

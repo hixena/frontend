@@ -3,7 +3,7 @@ import  createUploadLink  from 'apollo-upload-client/createUploadLink.mjs';
 
 export const client = new ApolloClient({
   link: createUploadLink({
-    uri: 'http://localhost:3000/graphql',
+    uri: 'http://43.138.114.220:3000/graphql',
     headers: {
       'apollo-require-preflight': 'true'
     }
@@ -38,7 +38,7 @@ export const exportUsersToExcel = async () => {
     const downloadPath = exportResponse.data?.exportUsersToExcel;
     if (!downloadPath) throw new Error('导出失败: 未获取到下载路径');
 
-    const fullDownloadUrl = `http://localhost:3000${downloadPath}`;
+    const fullDownloadUrl = `${downloadPath}`;
     const response = await fetch(fullDownloadUrl);
     
     const blob = await response.blob();
