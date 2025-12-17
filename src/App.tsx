@@ -1449,7 +1449,7 @@ const handleEditSubmit = async (values: any) => {
   return (
     <div className="App">
       <div className="header">
-        <div className="left header1 HEADER" style={{color:'white',fontWeight:'bold',fontSize:'24px'}}>AdminLTE</div>
+        <div className="left header1 HEADER" style={{color:'white',fontWeight:'bold',fontSize:'24px'}}>hajimi</div>
         <div className="right header1">
 
   {/* 左侧图标 */}
